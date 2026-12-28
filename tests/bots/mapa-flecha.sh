@@ -1,8 +1,9 @@
 #!/bin/bash
 # Flecha do jogador no mapa (patch 0092, issue #166). O ícone do jogador tem 16 direções (0 = sul,
-# passos de 22,5 graus). O jogo oficial (`MapItemSavedData.calculateRotation`) soma 8 graus ao yaw
-# antes de converter, só para arredondar. O Pumpkin somava 8 passos depois de converter, o que dava
-# meia volta: olhando para o norte, a flecha apontava para o sul.
+# passos de 22,5 graus). O jogo oficial (`MapItemSavedData.calculateRotation`) afasta o yaw de zero
+# em 8 graus antes de converter (soma 8 se é positivo ou zero, subtrai 8 se é negativo), só para
+# arredondar. O Pumpkin somava 8 passos depois de converter, o que dava meia volta: olhando para o
+# norte, a flecha apontava para o sul.
 source "$(dirname "$0")/lib.sh"
 servidor
 

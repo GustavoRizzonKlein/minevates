@@ -334,9 +334,10 @@ mesmo com o blocklog acima de 16 MB, gravando pela fila. Testes de unidade em `e
 
 0092 (issue #166, ainda não está no painel) a flecha do jogador no mapa aponta para onde ele olha,
 como no jogo oficial. A direção do ícone vai de 0 a 15, em passos de 22,5 graus (0 = sul). O jogo
-oficial (`MapItemSavedData.calculateRotation`) soma 8 graus ao yaw antes de converter, só para
-arredondar, e guarda os 4 bits de baixo; o Pumpkin somava 8 passos depois de converter, o que dava
-meia volta: olhando para o norte, a flecha apontava para o sul. Teste com bots
+oficial (`MapItemSavedData.calculateRotation`) afasta o yaw de zero em 8 graus antes de converter
+(soma 8 se o yaw é positivo ou zero, subtrai 8 se é negativo), só para arredondar, e guarda os 4
+bits de baixo; o Pumpkin somava 8 passos depois de converter, o que dava meia volta: olhando para o
+norte, a flecha apontava para o sul. Teste com bots
 `tests/bots/mapa-flecha.sh` (o `mcbot` passou a mostrar a direção dos ícones em `rots=[...]`): sul,
 oeste, norte, leste e nordeste dão 0, 4, 8, 12 e 10; sem o 0092, todos saem com meia volta.
 
