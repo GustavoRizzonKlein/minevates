@@ -332,6 +332,19 @@ segurou a trava por mais que o tempo de calcular a senha do registro (cerca de 2
 mesmo com o blocklog acima de 16 MB, gravando pela fila. Testes de unidade em `espelho.rs`
 (cópia nos dois sentidos, fila em ordem, caminho para fora da pasta recusado).
 
+0093 (issue #181, ainda não está no painel) clicar numa receita do livro sem ter todos os
+ingredientes mostra a receita fantasma, como no jogo oficial: a grade fica vazia e aparecem todos os
+ingredientes, os que faltam em vermelho. O Pumpkin punha na grade só os ingredientes que o jogador
+tinha e nunca mandava a receita fantasma: o `CPlaceGhostRecipe` ainda escrevia a receita como texto,
+o formato de antes da 1.21.2. Segue o `ServerPlaceRecipe.tryPlaceRecipe` do jogo oficial: a receita
+só vai para a grade quando dá para fazer pelo menos uma vez (contando o que já estava na grade);
+senão o servidor manda o `ClientboundPlaceGhostRecipePacket` com o mesmo `RecipeDisplay` que o livro
+de receitas recebeu (`CPlaceGhostRecipeDisplay`). Clicar de novo, ou com shift, também não passa do
+que o jogador consegue fazer. Teste com bots `tests/bots/receita-fantasma.sh` (o `mcbot` ganhou o
+passo `recipe` e a linha `GHOST`): com só o graveto, a tocha não põe nada na grade e chega a receita
+fantasma; com graveto e carvão, os dois vão para a grade; sem o 0093, o graveto vai sozinho para a
+grade e nada mais chega.
+
 0090 (issue #120) a skin trocada aparece na hora para todos, também para o próprio jogador; as
 poções e a fome continuam certas na tela ao mudar de mundo, e o portal não enche mais a vida. O jogo
 guarda a primeira skin que recebe de cada jogador e ignora as seguintes até ele sair da lista
