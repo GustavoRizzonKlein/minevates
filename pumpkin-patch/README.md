@@ -332,6 +332,14 @@ segurou a trava por mais que o tempo de calcular a senha do registro (cerca de 2
 mesmo com o blocklog acima de 16 MB, gravando pela fila. Testes de unidade em `espelho.rs`
 (cópia nos dois sentidos, fila em ordem, caminho para fora da pasta recusado).
 
+0092 (issue #166, ainda não está no painel) a flecha do jogador no mapa aponta para onde ele olha,
+como no jogo oficial. A direção do ícone vai de 0 a 15, em passos de 22,5 graus (0 = sul). O jogo
+oficial (`MapItemSavedData.calculateRotation`) soma 8 graus ao yaw antes de converter, só para
+arredondar, e guarda os 4 bits de baixo; o Pumpkin somava 8 passos depois de converter, o que dava
+meia volta: olhando para o norte, a flecha apontava para o sul. Teste com bots
+`tests/bots/mapa-flecha.sh` (o `mcbot` passou a mostrar a direção dos ícones em `rots=[...]`): sul,
+oeste, norte, leste e nordeste dão 0, 4, 8, 12 e 10; sem o 0092, todos saem com meia volta.
+
 0090 (issue #120) a skin trocada aparece na hora para todos, também para o próprio jogador; as
 poções e a fome continuam certas na tela ao mudar de mundo, e o portal não enche mais a vida. O jogo
 guarda a primeira skin que recebe de cada jogador e ignora as seguintes até ele sair da lista
