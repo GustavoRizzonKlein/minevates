@@ -394,6 +394,12 @@ details.log li b{color:var(--ink)}
       <p>Itens renomeados ou encantados não são vendidos.</p>
     </div>
   </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Spawners temporários: <code>/spawners</code></h3>
+    <p>Um spawner de verdade, por 15, 30, 45 ou 60 minutos. Primeiro você libera o mob matando um número dele (o menu mostra quantos faltam); depois compra com pilas, em <code>/spawners</code> ou na categoria de vantagens da <code>/shop</code>. Quanto mais raro o mob, mais caro.</p>
+    <p>O tempo começa quando você coloca o bloco e <b>não para</b>, nem com você fora do jogo. Quando acaba, o spawner some. Só quem comprou pode colocar e quebrar, e quebrar antes da hora encerra sem devolver as pilas nem o item.</p>
+    <p>As regras do jogo valem: monstros nascem no escuro, animais precisam de grama e luz, o afogado precisa de água, e tem que haver um jogador por perto. Há limite de spawners ativos por jogador e por clan.</p>
+  </div>
   <div class="card" style="margin-top:20px" id="mercado">
     <h3>Mercado dos jogadores: <code>/market</code></h3>
     <p>Um jogador vende para o outro, sem taxa: quem vende recebe o valor inteiro. Abra com <code>/market</code> (ou <code>/mercado</code>) ou pelo botão em destaque na <code>/shop</code>; dá para ir e voltar entre a loja e o mercado pelos botões da tela.</p>
@@ -401,6 +407,12 @@ details.log li b{color:var(--ink)}
     <p><b>Vender</b>: no mercado, clique em <b>Vender um item</b>, escolha o item do inventário, ajuste o preço por unidade e a quantidade (até uma pilha por anúncio) e confirme. Também dá para segurar o item e usar <code>/market vender &lt;preço por unidade&gt; [quantidade]</code>. Cada item tem uma faixa de preço permitida, para evitar golpes e erros de digitação; a tela sugere o preço da oferta mais barata.</p>
     <p><b>Quantos anúncios</b>: todo mundo pode ter 2 no ar ao mesmo tempo. Licenças de 30 dias, compradas na tela do mercado, somam 5, 10 ou 15 vagas (total de 7, 12 ou 17). Comprar a mesma licença de novo soma os dias. As pilas das licenças saem da economia.</p>
     <p><b>Quando vende</b>: as pilas caem na hora, mesmo com você offline; ao entrar, você vê o que vendeu. Anúncio que passa 7 dias sem vender volta para <code>/market caixa</code>, de onde você pega os itens de volta.</p>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Spawners temporários: <code>/spawners</code></h3>
+    <p>Um spawner de verdade, por 15, 30, 45 ou 60 minutos. Primeiro você libera o mob matando um número dele (o menu mostra quantos faltam); depois compra com pilas, em <code>/spawners</code> ou na categoria de vantagens da <code>/shop</code>. Quanto mais raro o mob, mais caro.</p>
+    <p>O tempo começa quando você coloca o bloco e <b>não para</b>, nem com você fora do jogo. Quando acaba, o spawner some. Só quem comprou pode colocar e quebrar, e quebrar antes da hora encerra sem devolver as pilas nem o item.</p>
+    <p>As regras do jogo valem: monstros nascem no escuro, animais precisam de grama e luz, guardião e afogado precisam de água, e tem que haver um jogador por perto. Há limite de spawners ativos por jogador e por clan.</p>
   </div>
   <div class="card" style="margin-top:20px">
     <h3>Comandos de dinheiro</h3>
@@ -474,6 +486,11 @@ details.log li b{color:var(--ink)}
       <li>Os ícones de poção não somem mais da tela por alguns segundos ao passar por um portal (<a href="https://github.com/mateusrovedaa/minevates/issues/120">#120</a>).</li>
       <li>A barra de fome não aparece mais cheia sem estar depois de passar por um portal (<a href="https://github.com/mateusrovedaa/minevates/issues/120">#120</a>).</li>
       <li>Atravessar um portal ou usar o <b>/skin</b> não enche mais a vida (<a href="https://github.com/mateusrovedaa/minevates/issues/120">#120</a>).</li>
+    </ul>
+    <h4>Loja (<a href="https://github.com/mateusrovedaa/minevates/issues/47">#47</a>, feito pelo Rafael)</h4>
+    <ul>
+      <li><b>Spawners temporários</b> em <code>/spawners</code> e na <code>/shop</code>, por 15, 30, 45 ou 60 minutos, a partir de 500 pilas. Para começar, um mob de cada classe: vaca, cubo de magma, bruxa e afogado. Outros entram aos poucos.</li>
+      <li>Para comprar, primeiro mate o mob o bastante; o menu mostra quantos faltam. O tempo corre sempre, e no fim o spawner some. Só o dono coloca e quebra.</li>
     </ul>
   </div></details>
 
