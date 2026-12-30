@@ -258,7 +258,7 @@ no PR #4877). Por isso o servidor continua aceitando só o Minecraft 26.3.
   - Todas as regras e números: `docs/terrenos-visualizacao.md`, "Todas as regras".
 
 - `market` (mercado entre jogadores, issue #16; entra no servidor agora): em português, sem imposto
-  nem taxa (quem vende recebe tudo). As pilas saem pelas licenças: sem licença, 2 anúncios no ar ao
+  nem taxa (quem vende recebe tudo). Os pilas saem pelas licenças: sem licença, 2 anúncios no ar ao
   mesmo tempo; licenças por 30 dias acrescentam 5, 10 ou 15 vagas (total 7, 12 ou 17), vendidas na tela de licenças do mercado
   (a mesma de novo soma 30 dias, outra troca a atual). O preço é por unidade, com faixa por item no
   `config.toml` (`[prices]`) para ir regulando. A primeira tela lista os itens à venda com o menor
@@ -303,6 +303,11 @@ no PR #4877). Por isso o servidor continua aceitando só o Minecraft 26.3.
   pistão no Nether. O mundo vem do Pumpkin com o patch 0066 (`server.get_world_by_name("minevates:event")`
   no handler, por `event_dimension` do `common`); num Pumpkin sem ele, os plugins fazem como
   antes (protegem em todos os mundos). No overworld nada muda. Teste: `tests/bots/explosao-mundo.sh`.
+
+- `tools/mcbot` (ferramenta dos testes com bots, não vai para o servidor): a linha `MAP` mostra
+  também a direção de cada ícone do mapa em `rots=[...]` (0 a 15, 0 = sul), na mesma ordem de
+  `list=[...]`. Os testes que leem `list=` continuam iguais. Teste: `tests/bots/mapa-flecha.sh`
+  (issue #166, patch 0092 do Pumpkin).
 
 - `skins`: a skin de uma conta original é buscada de novo na Mojang a cada entrada e a
   cada `/skin <nick>` (só não repete em menos de 5 segundos), sem segurar a entrada de
