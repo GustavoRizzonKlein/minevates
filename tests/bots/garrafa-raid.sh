@@ -14,7 +14,7 @@ c "tp Raid 0.5 120 0.5"; c "summon minecraft:pillager 2.5 120 -1.5 {NoAI:1b,Patr
 nivel2() {
   for _ in $(seq 40); do
     c "execute as Raid run loot replace entity Raid hotbar.0 kill @e[type=minecraft:pillager,limit=1]"
-    tem "data get entity Raid Inventory" 'ominous_bottle_amplifier"\?: \?1[^0-9]' && return
+    tem "data get entity Raid Inventory" 'ominous_bottle_amplifier: 1}' && return
   done
   return 1
 }
@@ -23,8 +23,9 @@ confere "o capitao solta uma garrafa nivel II" nivel2
 # /raid check so responde ao proprio jogador)
 c "op Raid"; c "kick Raid"; sleep 1
 bot Raid "wait 3; useitem; wait 4; useitem; $(for _ in $(seq 500); do printf 'wait 0.5; cmd raid check; '; done) quit"
-bebeu() { for _ in $(seq 10); do tem "data get entity Raid active_effects" "bad_omen" && return; done; return 1; }
-confere "bebeu a garrafa" bebeu
+# nivel II = amplificador 1; um III tambem daria a onda extra
+bebeu() { for _ in $(seq 10); do tem "data get entity Raid active_effects" 'amplifier: 1b,[^}]*bad_omen' && return; done; return 1; }
+confere "beber a garrafa nivel II da Mau Agouro II" bebeu
 c "clear Raid"; c "kill @e[type=minecraft:pillager]"; c "gamemode creative Raid"
 
 # a vila: uma bancada ocupada numa sala fechada em y 0 (como no raid-chao.sh)

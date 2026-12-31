@@ -14,7 +14,7 @@ c "summon minecraft:pillager 2.5 120 -1.5 {NoAI:1b,PatrolLeader:1b,PersistenceRe
 # niveis <jogador>: niveis das garrafas do inventario, sem repetir, em ordem ("0 1 2")
 niveis() {
   q "data get entity $1 Inventory" | grep -oE 'components: \{[^{}]*\}, count: [0-9]+b?, id: "minecraft:ominous_bottle"' |
-    sed -E 's/.*ominous_bottle_amplifier"?: ?([0-9]+).*/\1/; t; s/.*/0/' | sort -un | xargs
+    sed -E -e 's/.*ominous_bottle_amplifier"?: ?([0-9]+).*/\1/' -e t -e 's/.*/0/' | sort -un | xargs
 }
 # sorteia <vezes> <fonte do /loot>: tudo para o Loot; espera o console responder tudo
 sorteia() {
@@ -44,7 +44,7 @@ c "kick Loot"; sleep 1; bot Loot "wait 3; useitem; wait 4; useitem; wait 60; qui
 # nivel do Mau Agouro; o 0 (nivel I) tambem nao aparece nos dados
 agouro() {
   q "data get entity Loot active_effects" | grep -oE '\{[^{}]*bad_omen[^{}]*\}' |
-    sed -E 's/.*amplifier: ?([0-9]+).*/\1/; t; s/.*/0/' | tail -1
+    sed -E -e 's/.*amplifier: ?([0-9]+).*/\1/' -e t -e 's/.*/0/' | tail -1
 }
 for _ in $(seq 15); do A=$(agouro); [ -n "$A" ] && break; done
 echo "  garrafa ${N:-nenhuma}, Mau Agouro ${A:-nenhum}"
